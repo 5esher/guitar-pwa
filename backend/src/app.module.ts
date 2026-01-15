@@ -4,9 +4,16 @@ import { Song } from './entities/song.entity';
 import { Chord } from './entities/chord.entity';
 import { SongChord } from './entities/song-chord.entity';
 import { SongsModule } from './modules/songs/songs.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
+
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.DB_HOST ?? 'localhost',
